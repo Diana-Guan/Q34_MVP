@@ -1,0 +1,435 @@
+{
+  "source_file": "/Users/guanshengmei/Documents/LaTeXML/q34-mvp-repo/data/input/Q34_Version3_mathonly.xml",
+  "scope": {
+    "equations": [
+      "S0.Ex10",
+      "S0.Ex11X",
+      "S0.Ex12"
+    ],
+    "notes": "Minimal Q34 MVP focused on trig substitution and follow-up rewrites."
+  },
+  "steps": [
+    {
+      "step_id": "Q34_STEP_1",
+      "source_equation_id": "S0.Ex10",
+      "description": "Introduce the trig substitution x = a sin(theta).",
+      "ast": {
+        "kind": "eq",
+        "children": [
+          {
+            "kind": "identifier",
+            "value": "𝑥",
+            "children": []
+          },
+          {
+            "kind": "times",
+            "children": [
+              {
+                "kind": "identifier",
+                "value": "𝑎",
+                "children": []
+              },
+              {
+                "kind": "sin",
+                "children": [
+                  {
+                    "kind": "identifier",
+                    "value": "𝜃",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "structural_labels": [
+        "EQ",
+        "IDENTIFIER",
+        "SIN",
+        "TIMES"
+      ],
+      "step_labels": [
+        {
+          "id": "TRIG_SUBSTITUTION",
+          "evidence": [
+            "The step introduces the substitution x = a sin(theta)."
+          ]
+        }
+      ]
+    },
+    {
+      "step_id": "Q34_STEP_2",
+      "source_equation_id": "S0.Ex11X",
+      "description": "Apply the substitution to the radical sqrt(a^2 - x^2).",
+      "ast": {
+        "kind": "eq",
+        "children": [
+          {
+            "kind": "root",
+            "children": [
+              {
+                "kind": "minus",
+                "children": [
+                  {
+                    "kind": "power",
+                    "children": [
+                      {
+                        "kind": "identifier",
+                        "value": "𝑎",
+                        "children": []
+                      },
+                      {
+                        "kind": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "power",
+                    "children": [
+                      {
+                        "kind": "identifier",
+                        "value": "𝑥",
+                        "children": []
+                      },
+                      {
+                        "kind": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "root",
+            "children": [
+              {
+                "kind": "minus",
+                "children": [
+                  {
+                    "kind": "power",
+                    "children": [
+                      {
+                        "kind": "identifier",
+                        "value": "𝑎",
+                        "children": []
+                      },
+                      {
+                        "kind": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "power",
+                    "children": [
+                      {
+                        "kind": "times",
+                        "children": [
+                          {
+                            "kind": "identifier",
+                            "value": "𝑎",
+                            "children": []
+                          },
+                          {
+                            "kind": "sin",
+                            "children": [
+                              {
+                                "kind": "identifier",
+                                "value": "𝜃",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "structural_labels": [
+        "EQ",
+        "IDENTIFIER",
+        "MINUS",
+        "NUMBER",
+        "POWER",
+        "ROOT",
+        "SIN",
+        "TIMES"
+      ],
+      "step_labels": [
+        {
+          "id": "SUBSTITUTION_APPLIED",
+          "evidence": [
+            "The radical expression replaces x with a sin(theta)."
+          ]
+        }
+      ]
+    },
+    {
+      "step_id": "Q34_STEP_3",
+      "source_equation_id": "S0.Ex12",
+      "description": "Rewrite (a sin(theta))^2 using the power-of-a-product rule.",
+      "ast": {
+        "kind": "eq",
+        "children": [
+          {
+            "kind": "power",
+            "children": [
+              {
+                "kind": "times",
+                "children": [
+                  {
+                    "kind": "identifier",
+                    "value": "𝑎",
+                    "children": []
+                  },
+                  {
+                    "kind": "sin",
+                    "children": [
+                      {
+                        "kind": "identifier",
+                        "value": "𝜃",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "number",
+                "value": "2",
+                "children": []
+              }
+            ]
+          },
+          {
+            "kind": "times",
+            "children": [
+              {
+                "kind": "power",
+                "children": [
+                  {
+                    "kind": "identifier",
+                    "value": "𝑎",
+                    "children": []
+                  },
+                  {
+                    "kind": "number",
+                    "value": "2",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "kind": "power",
+                "children": [
+                  {
+                    "kind": "sin",
+                    "children": [
+                      {
+                        "kind": "identifier",
+                        "value": "𝜃",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "number",
+                    "value": "2",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "structural_labels": [
+        "EQ",
+        "IDENTIFIER",
+        "NUMBER",
+        "POWER",
+        "SIN",
+        "TIMES"
+      ],
+      "step_labels": [
+        {
+          "id": "POWER_OF_A_PRODUCT",
+          "evidence": [
+            "(a sin(theta))^2 is rewritten as a^2 (sin(theta))^2."
+          ]
+        }
+      ]
+    },
+    {
+      "step_id": "Q34_STEP_4",
+      "source_equation_id": "S0.Ex12",
+      "description": "Simplify the substituted radical using the same rewrite inside the root.",
+      "ast": {
+        "kind": "eq",
+        "children": [
+          {
+            "kind": "root",
+            "children": [
+              {
+                "kind": "minus",
+                "children": [
+                  {
+                    "kind": "power",
+                    "children": [
+                      {
+                        "kind": "identifier",
+                        "value": "𝑎",
+                        "children": []
+                      },
+                      {
+                        "kind": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "power",
+                    "children": [
+                      {
+                        "kind": "times",
+                        "children": [
+                          {
+                            "kind": "identifier",
+                            "value": "𝑎",
+                            "children": []
+                          },
+                          {
+                            "kind": "sin",
+                            "children": [
+                              {
+                                "kind": "identifier",
+                                "value": "𝜃",
+                                "children": []
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "root",
+            "children": [
+              {
+                "kind": "minus",
+                "children": [
+                  {
+                    "kind": "power",
+                    "children": [
+                      {
+                        "kind": "identifier",
+                        "value": "𝑎",
+                        "children": []
+                      },
+                      {
+                        "kind": "number",
+                        "value": "2",
+                        "children": []
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "times",
+                    "children": [
+                      {
+                        "kind": "power",
+                        "children": [
+                          {
+                            "kind": "identifier",
+                            "value": "𝑎",
+                            "children": []
+                          },
+                          {
+                            "kind": "number",
+                            "value": "2",
+                            "children": []
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "power",
+                        "children": [
+                          {
+                            "kind": "sin",
+                            "children": [
+                              {
+                                "kind": "identifier",
+                                "value": "𝜃",
+                                "children": []
+                              }
+                            ]
+                          },
+                          {
+                            "kind": "number",
+                            "value": "2",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "structural_labels": [
+        "EQ",
+        "IDENTIFIER",
+        "MINUS",
+        "NUMBER",
+        "POWER",
+        "ROOT",
+        "SIN",
+        "TIMES"
+      ],
+      "step_labels": [
+        {
+          "id": "ALGEBRAIC_SIMPLIFICATION",
+          "evidence": [
+            "The expression inside the radical is rewritten into a factored product form."
+          ]
+        },
+        {
+          "id": "POWER_OF_A_PRODUCT",
+          "evidence": [
+            "The rewrite uses the product power rule inside the radical."
+          ]
+        }
+      ]
+    }
+  ]
+}

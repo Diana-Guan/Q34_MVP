@@ -1,8 +1,9 @@
 # Q34 Math Labeling MVP
 
-This repository is a that extracts a few math solution steps from a LaTeXML-generated xml file and assigns simple labels to those steps.
+## Purpose
+This repository contains a small MVP that extracts a few math solution steps from a LaTeXML-generated XML file and assigns simple labels to those steps.
 
-The scope of this MVP:
+The scope of this MVP is intentionally narrow. It focuses on:
 
 - `S0.Ex10`
 - `S0.Ex11X`
@@ -15,8 +16,9 @@ From those equations, the pipeline extracts four labeled steps:
 3. power-of-a-product rewrite for `(a sin(theta))^2`
 4. algebraic simplification inside the radical
 
-## Repository Layout
+The goal of this MVP is to test a small end-to-end semantic labeling pipeline before moving to broader coverage of the full Q34 solution.
 
+## Project Structure
 - `src/q34_mvp_pipeline.py`: main script that parses the XML, builds a small AST, and writes JSON output
 - `src/xml_loader.py`: helper for loading LaTeXML XML files
 - `data/input/Q34_Version3_mathonly.xml`: exact XML input used by the MVP
@@ -24,18 +26,16 @@ From those equations, the pipeline extracts four labeled steps:
 - `docs/Q34_MVP.md`: project notes and step-by-step scope description
 
 ## Requirements
-
 - `lxml`
 
-## Run
-
-From the repository root:
+## How to Run
+From the repository root, run:
 
 ```bash
 python3 src/q34_mvp_pipeline.py
 ```
 
-That reads:
+This reads:
 
 - `data/input/Q34_Version3_mathonly.xml`
 
@@ -43,19 +43,72 @@ and writes:
 
 - `data/output/q34_mvp_labels.json`
 
-## What The Output Contains
-
+## Output Format
 The JSON output includes:
 
 - the source file path
 - the selected equation scope
 - four extracted step records
 
-Each step record contains:
+Each step record contains the following fields:
 
-- `step_id`
-- `source_equation_id`
-- `description`
-- `ast`
-- `structural_labels`
-- `step_labels`
+- `step_id`: a unique identifier for the extracted step inside this MVP output, such as `Q34_STEP_1`
+- `source_equation_id`: the equation block in the original XML where the step came from, such as `S0.Ex10` or `S0.Ex12`
+- `description`: a short human-readable explanation of what the step represents
+- `ast`: the parsed abstract syntax tree for the mathematical expression in that step
+- `structural_labels`: a list of structural categories detected from the AST, such as operation or expression types
+- `step_labels`: the semantic labels assigned to that step, based on the mathematical transformation being performed
+
+## What the Fields Mean
+
+### `step_id`
+This is the local identifier for a step in the MVP output. It helps distinguish one extracted step from another within the JSON file.
+
+Examples:
+- `Q34_STEP_1`
+- `Q34_STEP_2`
+
+### `source_equation_id`
+This tells you where the step came from in the original LaTeXML-generated XML. It points back to the source equation block.
+
+Examples:
+- `S0.Ex10`
+- `S0.Ex11X`
+- `S0.Ex12`
+
+### `description`
+This is a short explanation of the step in plain language, so you do not have to read the AST alone to understand what happened.
+
+Example:
+- `Introduce the trig substitution x = a sin(theta).`
+
+### `ast`
+This is the abstract syntax tree for the expression in the step. It represents the mathematical structure in a machine-readable form.
+
+Instead of treating an expression as plain text, the AST breaks it into operators, symbols, and nested subexpressions.
+
+### `structural_labels`
+These labels describe the structural shape of the expression based on the AST.
+
+Examples:
+- `EQ`
+- `POWER`
+- `ROOT`
+- `TIMES`
+- `MATRIX`
+
+These labels are useful for understanding what kinds of expression structures appear in the step.
+
+### `step_labels`
+These are the semantic labels assigned to the step. They describe the mathematical transformation or reasoning pattern being used.
+
+Examples:
+- `TRIG_SUBSTITUTION`
+- `SUBSTITUTION_APPLIED`
+- `POWER_OF_A_PRODUCT`
+- `ALGEBRAIC_SIMPLIFICATION`
+
+These are the main output labels of the MVP.
+
+## Conclusion
+This repository is a focused proof of concept for semantic labeling on a small part of the Q34 solution. It is meant to test the MVP pipeline on a limited set of equations before moving to broader solution coverage.
